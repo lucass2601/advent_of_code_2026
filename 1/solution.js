@@ -15,21 +15,28 @@ const evaluateIdsCount = (nums) => {
     const countedRows = []    
 
   for (let i = 0; i < idsArray.length; i++) {
-    const matchedRow = countedRows.find(row => row.value === idsArray[i]) 
+    const currentRow = idsArray[i]
+
+    if (currentRow.length === 0)
+    break;
+
+    const matchedRow = countedRows.find(row => row.value === currentRow) 
 
     if (matchedRow) {
         matchedRow.count++
     } else {
-        countedRows.push({value: idsArray[i], count: 0})
+        countedRows.push({value: currentRow, count: 1})
     }
   }
   
-  const idsByFrequency = countedRows.sort((a, b) => b.count - a.count);
-  multiplyMostCommonIds(idsByFrequency.splice(0, 3))
+  const mostCommonIds = [...countedRows].sort((a, b) => b.count - a.count);
+  const leastCommonIds = [...countedRows].sort((a, b) => a.count - b.count);
+  multiplyIds(mostCommonIds.splice(0, 3))
+  multiplyIds(leastCommonIds.splice(0, 3))
 }
 
-const multiplyMostCommonIds = (mostCommonIds) => {
+const multiplyIds = (ids) => {
     let result = 1
-    mostCommonIds.map(x => result *= x.value)
+    ids.map(row => result *= row.value)
     console.log(result);
 }
